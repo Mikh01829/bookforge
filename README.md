@@ -31,10 +31,11 @@ adecuadas para cada caso.
 
 ## Requisitos en CachyOS
 
-Todo está en los repositorios oficiales salvo OCRmyPDF, que está en AUR:
+Todo está en los repositorios oficiales salvo OCRmyPDF, que está en AUR. `git`
+y `base-devel` sirven para descargar BookForge y construir su paquete:
 
 ```bash
-sudo pacman -S --needed python python-gobject gtk4 libadwaita calibre poppler foliate
+sudo pacman -S --needed git base-devel python python-gobject gtk4 libadwaita calibre poppler foliate
 ```
 
 Para reconocer texto en PDF escaneados (opcional):
@@ -66,15 +67,52 @@ Flatpak de Flathub. Si tienes Calibre en otro sitio, indica la ruta de
 
 ## Instalación
 
-### Como paquete de pacman (recomendado)
+### 1. Descargar
 
 ```bash
-cd packaging/arch && makepkg -si
+git clone https://github.com/Mikh01829/bookforge.git
 ```
 
-El `PKGBUILD` construye el paquete desde esta carpeta, pasa las pruebas y lo
-instala con su lanzador, su icono y sus metadatos. Después aparece como
-«BookForge» en el menú de aplicaciones. Para desinstalarlo:
+Se crea la carpeta `bookforge` en el directorio en el que estés (al abrir una
+terminal, tu carpeta personal).
+
+### 2. Instalar como paquete de pacman (recomendado)
+
+```bash
+cd bookforge/packaging/arch && makepkg -si
+```
+
+`makepkg` construye el paquete a partir de la copia descargada: instala lo que
+falte para construirlo, pasa las pruebas y te pide la contraseña para
+instalarlo con pacman. Después BookForge aparece en Actividades con su icono, y
+en la terminal tienes `bookforge` y `bookforge-cli`.
+
+### 3. Comprobar las herramientas
+
+```bash
+bookforge-cli doctor
+```
+
+Indica si encuentra Calibre (y qué versión), las utilidades de Poppler y
+OCRmyPDF, y cómo instalar lo que falte.
+
+### Actualizar
+
+Desde la carpeta `bookforge`, descarga los cambios y vuelve a construir el
+paquete:
+
+```bash
+git pull
+```
+
+```bash
+cd packaging/arch && makepkg -sif
+```
+
+La `-f` obliga a construirlo de nuevo: sin ella, `makepkg` reinstalaría el
+paquete que ya había construido.
+
+### Desinstalar
 
 ```bash
 sudo pacman -R bookforge
