@@ -1,0 +1,7 @@
+Title:           untitled
+Author:          Administrator
+Producer:        GPL Ghostscript 10.03.1
+Pages:           48
+Encrypted:       yes (print:yes copy:no change:no addNotes:no algorithm:AES-256)
+Page size:       842 x 595 pts (A4)
+PDF version:     1.6

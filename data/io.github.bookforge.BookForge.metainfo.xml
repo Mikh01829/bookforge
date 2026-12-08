@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright Colaboradores de BookForge -->
+<component type="desktop-application">
+  <id>io.github.bookforge.BookForge</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>BookForge</name>
+  <summary>Convert PDF documents into EPUB books</summary>
+  <summary xml:lang="es">Convierte documentos PDF en libros EPUB</summary>
+
+  <description>
+    <p>
+      BookForge turns PDF documents into EPUB books that adapt to any screen,
+      ready to read in Foliate. It uses Calibre as its conversion engine.
+    </p>
+    <p xml:lang="es">
+      BookForge convierte documentos PDF en libros EPUB que se adaptan a
+      cualquier pantalla, listos para leer en Foliate. Usa Calibre como motor
+      de conversión.
+    </p>
+    <ul>
+      <li>Checks each PDF before converting and warns about scanned documents</li>
+      <li xml:lang="es">Revisa cada PDF antes de convertirlo y avisa de los escaneados</li>
+      <li>Keeps chapters, headings and images when possible</li>
+      <li xml:lang="es">Conserva capítulos, títulos e imágenes cuando es posible</li>
+      <li>Lets you set the title, author, language and cover</li>
+      <li xml:lang="es">Permite elegir el título, el autor, el idioma y la portada</li>
+      <li>Optional text recognition (OCR) with OCRmyPDF</li>
+      <li xml:lang="es">Reconocimiento de texto (OCR) opcional con OCRmyPDF</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.bookforge.BookForge.desktop</launchable>
+  <developer id="io.github.bookforge">
+    <name>BookForge contributors</name>
+    <name xml:lang="es">Colaboradores de BookForge</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+
+  <provides>
+    <binary>bookforge</binary>
+    <binary>bookforge-cli</binary>
+    <mediatype>application/pdf</mediatype>
+  </provides>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-07">
+      <description>
+        <p>First release.</p>
+        <p xml:lang="es">Primera versión.</p>
+      </description>
+    </release>
+  </releases>
+</component>

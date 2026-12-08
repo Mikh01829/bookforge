@@ -1,0 +1,35 @@
+/* Estilos propios de BookForge. Solo se usan colores derivados de currentColor
+   y clases estándar de Adwaita, para respetar el tema claro/oscuro y el color
+   de acento del sistema. */
+
+/* Portada del libro: esquinas redondeadas y una sombra suave, como un libro físico. */
+.book-cover {
+  border-radius: 6px;
+  background-color: alpha(currentColor, 0.08);
+  box-shadow:
+    0 1px 3px alpha(black, 0.18),
+    0 6px 18px alpha(black, 0.14);
+}
+
+/* Veredicto del diagnóstico: etiqueta con forma de píldora.
+   El color del texto lo dan las clases .success, .warning o .error. */
+.verdict-pill {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: alpha(currentColor, 0.12);
+  font-weight: bold;
+}
+
+/* Aviso que aparece al arrastrar un archivo sobre la ventana. */
+.drop-overlay {
+  margin: 12px;
+  border-radius: 12px;
+  border: 2px dashed alpha(currentColor, 0.45);
+  background-color: alpha(currentColor, 0.06);
+}
+
+/* Registro técnico de la conversión. */
+.log-view {
+  padding: 8px 10px;
+  font-size: 0.85em;
+}

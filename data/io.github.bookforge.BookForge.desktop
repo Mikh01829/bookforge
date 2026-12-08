@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=BookForge
+GenericName=PDF to EPUB Converter
+GenericName[es]=Conversor de PDF a EPUB
+Comment=Convert PDF documents into EPUB books to read in Foliate
+Comment[es]=Convierte documentos PDF en libros EPUB para leerlos en Foliate
+Icon=io.github.bookforge.BookForge
+Exec=bookforge %U
+Terminal=false
+StartupNotify=true
+SingleMainWindow=true
+Categories=Office;Publishing;GTK;
+MimeType=application/pdf;
+Keywords=pdf;epub;ebook;calibre;foliate;converter;
+Keywords[es]=pdf;epub;libro;libro electrónico;calibre;foliate;convertir;

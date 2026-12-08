@@ -1,0 +1,4 @@
+List of available languages in "/usr/share/tessdata/" (3):
+eng
+osd
+spa

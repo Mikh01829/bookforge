@@ -1,0 +1,70 @@
+# Maintainer: Colaboradores de BookForge
+#
+# Paquete local para Arch Linux / CachyOS. Se construye a partir de este mismo
+# árbol de código (no descarga nada):
+#
+#   cd packaging/arch && makepkg -si
+#
+pkgname=bookforge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Convierte documentos PDF en libros EPUB para Foliate (GTK 4 + libadwaita)"
+arch=('any')
+url=""  # página del proyecto, cuando se publique
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'python-gobject'
+  'gtk4'
+  'libadwaita'
+  'calibre'
+  'poppler'
+)
+makedepends=(
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+)
+checkdepends=('python-pytest')
+optdepends=(
+  'foliate: abrir los libros convertidos'
+  'ocrmypdf: reconocer el texto de PDF escaneados (AUR)'
+  'tesseract-data-spa: OCR en español'
+  'tesseract-data-eng: OCR en inglés'
+)
+
+_srctree="$startdir/../.."
+
+prepare() {
+  # Copia limpia del código: la construcción no ensucia el árbol del proyecto
+  # ni arrastra restos de construcciones anteriores.
+  rm -rf "$pkgname"
+  mkdir "$pkgname"
+  cp -a "$_srctree"/{pyproject.toml,README.md,LICENSE,src,tests,data} "$pkgname/"
+  find "$pkgname" -name __pycache__ -type d -prune -exec rm -rf {} +
+}
+
+build() {
+  cd "$pkgname"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname"
+  python -m pytest -q -p no:cacheprovider -m "not integration"
+}
+
+package() {
+  cd "$pkgname"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  install -Dm644 data/io.github.bookforge.BookForge.desktop \
+    -t "$pkgdir/usr/share/applications/"
+  install -Dm644 data/io.github.bookforge.BookForge.metainfo.xml \
+    -t "$pkgdir/usr/share/metainfo/"
+  install -Dm644 data/icons/hicolor/scalable/apps/io.github.bookforge.BookForge.svg \
+    -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
+  install -Dm644 data/icons/hicolor/symbolic/apps/io.github.bookforge.BookForge-symbolic.svg \
+    -t "$pkgdir/usr/share/icons/hicolor/symbolic/apps/"
+}

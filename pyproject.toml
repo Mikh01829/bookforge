@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookforge"
+version = "0.1.0"
+description = "Convierte documentos PDF en libros EPUB con Calibre (GTK 4 + libadwaita)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+authors = [{ name = "Colaboradores de BookForge" }]
+keywords = ["pdf", "epub", "ebook", "calibre", "foliate", "gnome", "gtk", "libadwaita"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Spanish",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+# PyGObject, GTK 4 y libadwaita vienen del gestor de paquetes del sistema
+# (python-gobject, gtk4, libadwaita). No se declaran aquí para que pip no
+# intente compilarlos desde PyPI.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "pygobject-stubs>=2.11"]
+
+[project.gui-scripts]
+bookforge = "bookforge.main:main"
+
+[project.scripts]
+bookforge-cli = "bookforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bookforge = ["ui/style.css"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["integration: necesita herramientas externas reales (Poppler, Calibre)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Los textos están en español: comillas «», rayas y tildes son intencionados.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["bookforge"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true

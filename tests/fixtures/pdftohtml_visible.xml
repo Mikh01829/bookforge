@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">
+
+<pdf2xml producer="poppler" version="24.02.0">
+<page number="1" position="absolute" top="0" left="0" height="842" width="595">
+	<fontspec id="0" size="28" family="Times" color="#000000"/>
+	<fontspec id="1" size="12" family="Times" color="#000000"/>
+<text top="100" left="80" width="220" height="30" font="0"><b>Capítulo primero</b></text>
+<text top="150" left="80" width="430" height="14" font="1">En un lugar de la Mancha, de cuyo nombre no quiero acordarme,</text>
+<text top="166" left="80" width="430" height="14" font="1">no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero,</text>
+<text top="182" left="80" width="430" height="14" font="1">adarga antigua, rocín flaco y galgo corredor &amp; otras cosas.</text>
+</page>
+<page number="2" position="absolute" top="0" left="0" height="842" width="595">
+	<fontspec id="2" size="18" family="Times" color="#000000"/>
+<text top="100" left="80" width="220" height="22" font="2">Capítulo segundo</text>
+<text top="150" left="80" width="430" height="14" font="1">Que trata de la primera salida que de su tierra hizo el ingenioso don Quijote.</text>
+<text top="800" left="290" width="10" height="14" font="1">2</text>
+</page>
+<page number="3" position="absolute" top="0" left="0" height="842" width="595">
+</page>
+<outline>
+<item page="1">Capítulo primero</item>
+<outline>
+<item page="1">La aldea &amp; el hidalgo</item>
+</outline>
+<item page="2">Capítulo segundo</item>
+</outline>
+</pdf2xml>

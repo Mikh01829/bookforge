@@ -1,0 +1,22 @@
+Title:           Microsoft Word - El ingenioso hidalgo.docx
+Subject:         
+Keywords:        
+Author:          Miguel de Cervantes
+Creator:         Microsoft® Word para Microsoft 365
+Producer:        Microsoft® Word para Microsoft 365
+CreationDate:    Mon Mar  4 10:15:03 2024 CET
+ModDate:         Mon Mar  4 10:15:03 2024 CET
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           312
+Encrypted:       no
+Page size:       595.32 x 841.92 pts (A4)
+Page rot:        0
+File size:       2345678 bytes
+Optimized:       no
+PDF version:     1.7
